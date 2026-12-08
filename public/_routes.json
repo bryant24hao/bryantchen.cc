@@ -6,7 +6,9 @@
     "/talk/360-hackathon-2026-11-03-student",
     "/talk/360-hackathon-2026-11-03-student/*",
     "/coaching/shayne",
-    "/coaching/shayne/*"
+    "/coaching/shayne/*",
+    "/pa-demo",
+    "/pa-demo/*"
   ],
   "exclude": []
 }
