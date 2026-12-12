@@ -54,6 +54,11 @@ export function buildAlternates(
   return {
     canonical: `${SITE}/${lang}${path}`,
     languages,
+    // Next.js replaces (does not deep-merge) page-level `alternates`, so keep
+    // the RSS autodiscovery link that layout would otherwise provide.
+    types: {
+      "application/rss+xml": `${SITE}/${lang}/feed.xml`,
+    },
   };
 }
 
