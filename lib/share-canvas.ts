@@ -7,7 +7,7 @@ export interface ShareCardData {
   description?: string; // post description
   date: string; // e.g. "2026-03-24"
   url: string; // full page URL for QR code
-  lang?: string; // "zh" or "en"
+  lang?: string; // "zh" | "zh-tw" | "en"
 }
 
 /**
@@ -19,8 +19,10 @@ export function generateShareCard(data: ShareCardData): string {
   const cssWidth = 360;
   const canvasWidth = cssWidth * dpr;
   const padding = 32 * dpr;
-  const fontFamily =
-    '-apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+  const isZhTw = data.lang === "zh-tw";
+  const fontFamily = isZhTw
+    ? '-apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif'
+    : '-apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
 
   // Font sizes
   const bodyFontSize = 15 * dpr;
@@ -67,11 +69,13 @@ export function generateShareCard(data: ShareCardData): string {
     }
   }
 
-  // "分享于" / "Shared on" line
-  const isZh = data.lang !== "en";
-  const sharedDateText = isZh
-    ? `分享于 ${formatDateSlash(data.date)}`
-    : `Shared on ${formatDateEn(data.date)}`;
+  // "分享于" / "分享於" / "Shared on"
+  const sharedDateText =
+    data.lang === "en"
+      ? `Shared on ${formatDateEn(data.date)}`
+      : data.lang === "zh-tw"
+        ? `分享於 ${formatDateSlash(data.date)}`
+        : `分享于 ${formatDateSlash(data.date)}`;
 
   // Calculate total height
   let contentHeight = 0;

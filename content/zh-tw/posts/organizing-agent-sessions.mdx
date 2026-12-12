@@ -1,0 +1,79 @@
+---
+title: 終端裡十幾條 AI 會話，怎麼按「專案制」和「長期習慣」收起來
+date: "2026-08-21T00:00:00"
+description: Ghostty 裡堆滿 Claude / Grok tab 時，不要按資料夾分。用專案制和長期個人習慣兩條軸，把原會話 resume 進 Herdr。附可給 agent 跑的 skill，以及口播提綱。
+tags: ["工作流", "AI", "獨立開發"]
+draft: false
+---
+
+終端裡同時開著十幾條還活著的 Claude、Grok，是獨立開發者很常見的一種髒。不是「標籤頁太多」那麼簡單：每條都是一段沒寫完的工作記憶。關掉會心虛，留著又找不到。
+
+我後來用的方法不是再買一個筆記軟體，而是換分類軸，再把會話原樣接進一個不會因為關視窗而死掉的 multiplexer。工具層我用的是 [Herdr](https://herdr.dev) 和 Ghostty；方法本身不綁死這兩樣。
+
+給 agent 跑的版本在 skill `organizing-agent-sessions`。下面這篇是給人看的。
+
+## 先換軸，再搬家
+
+預設直覺是按資料夾分：這個目錄是產品 A，那個目錄是學習材料。這會錯。tab 開在哪，只說明你當時站在哪，不說明這段對話在幹什麼。
+
+我改成兩條軸：
+
+![把活著的 agent tab 分成專案制和長期個人習慣](/images/posts/agent-sessions-two-axes.svg)
+
+**專案制**：有倉庫、有版本、要交付。一個產品一個 workspace。裡面的 tab 是事件：某次發版、一塊看板、一個 bug。
+
+**長期個人習慣**：你會反覆做、不一定變成產品。常見三個桶：
+
+- **個人學習**：播客、逐字稿、Knowledge Pack，一期一個 tab
+- **獨立開發**：不綁某個 app 的事，比如商店計劃、分享稿、報稅和營運復盤
+- **inbox**：正在做「把這些 tab 收起來」這件事的對話，留在原地
+
+判定只問一句：這段工作有沒有一個要 ship 的產品和倉庫？有，走專案制。沒有，但是你會反覆做，走習慣。說不清，停下來問人，不要猜。
+
+有一條會話特別能說明 cwd 不可信：它開在學習材料的目錄裡，聊的卻是某個產品的調研。按目錄會進「個人學習」；按內容應該 resume 進那個產品的倉庫。**按內容，cwd 跟著改。**
+
+## 不要把程序「搬過去」
+
+Ghostty 的 tab 搬不進 Herdr。Herdr 是另一套還活著的終端。正確做法是：在對應目錄裡，用**原來的 session ID** 再開啟一次。
+
+```bash
+claude --resume <uuid>
+grok --resume <uuid>
+```
+
+不要 fork。fork 看起來更安全，其實是丟掉連續性。
+
+冷掉、已經告一段落的事件：只建一個掛名 tab，shell 裡留一行 resume 命令，這輪不要全部拉起來。
+
+## 五步，且順序不能反
+
+![先盤點、確認，再搭佈局、resume，最後才關源 tab](/images/posts/agent-sessions-migrate-flow.svg)
+
+1. **盤點**。每個活 tab：agent、session ID、cwd、使用者最近在幹什麼。按內容標軸，不要按標題。
+2. **確認**。把地圖拿給人看。軸、桶、哪些 resume、哪些只掛名，人點頭再動。
+3. **搭佈局**。還在當前這個 Herdr session 裡做，不要再開一個 named session。呼叫處改名為 inbox。每個桶一個 workspace，每個事件一個 tab。
+4. **resume**。只拉熱的、還在用的。同一 UUID 不要 Ghostty 和 Herdr 雙開太久。
+5. **確認歷史還在，再關源 tab**。關的是舊的 Claude / Grok tab，不是跑著 Herdr 的那一個視窗。
+
+資料夾這輪可以不動。會話先按軸站好隊；目錄歸攏是另一件事。
+
+Agent 如果彈出「信不信這個資料夾」「用不用 Chrome」，停下來問人。不要為了遷完而代點。
+
+## 一次真實的規模，隱去產品名
+
+大約 14 個活 tab，收成：
+
+- 專案制：兩三個產品倉庫，熱事件 resume，已 ship / 已歸檔的只掛名
+- 習慣：一期學習錄音兩條會話、獨立開發者營運兩條、當前 inbox 一條
+
+Grok 的會話 ID 對得上，標題也還在。Claude 有時會先停在許可框上——那不是失敗，是新環境的第一道門。源 tab 先留著，直到你在 Herdr 裡看見原來的對話。
+
+## 給下次的自己，也給別的 agent
+
+方法寫成了一個 skill，叫 `organizing-agent-sessions`（目前只在我本機用，還沒公開發布）。
+
+以後只要說「把這些 tab 收進 Herdr」，agent 應該先畫雙軸地圖，而不是把所有東西倒進當前 workspace。
+
+公開分享時不要帶上真實 UUID、本機絕對路徑、未公開的收入數字。案例用「產品 A / 一期播客」就夠了。
+
+口播提綱在倉庫 `docs/scripts/organizing-agent-sessions-talk.md`，大約 7 分鐘。這輪只出稿，不拍。

@@ -5,10 +5,11 @@ import { ThemeToggle } from "@/components/theme-toggle";
 const navKeys = ["thoughts", "posts", "talks", "projects", "about"] as const;
 
 export function Nav({ lang }: { lang: Locale }) {
-  const t = getDictionary(lang).nav;
+  const dict = getDictionary(lang);
+  const t = dict.nav;
 
   return (
-    <nav className="site-nav" aria-label={lang === "zh" ? "主导航" : "Main navigation"}>
+    <nav className="site-nav" aria-label={dict.ui.mainNav}>
       <Link href={`/${lang}`} className="font-semibold tracking-tight">
         Bryant Chen
       </Link>

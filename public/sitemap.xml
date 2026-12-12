@@ -1,49 +1,642 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bryantchen.cc/zh</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/thoughts</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/projects</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/about</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/evolution</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/adsterra-integration-guide</loc><lastmod>2026-04-16</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/building-this-site</loc><lastmod>2026-03-21</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/colorwander-instagram-signup-tip</loc><lastmod>2026-09-11</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/day-60-of-solo-company</loc><lastmod>2026-03-23</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/entrepreneurship-three-axes</loc><lastmod>2026-03-26</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/indie-maker-w26</loc><lastmod>2026-07-27</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/indie-maker-w27</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/indie-maker-w28</loc><lastmod>2026-08-10</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/indie-maker-w29</loc><lastmod>2026-08-17</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/indie-maker-w30</loc><lastmod>2026-08-24</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/indie-maker-w31</loc><lastmod>2026-08-31</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/indie-maker-w32</loc><lastmod>2026-09-07</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/indie-maker-w33</loc><lastmod>2026-09-21</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/ios-proxy-client-pitfalls</loc><lastmod>2026-04-16</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/milestone-first-paid-revenue</loc><lastmod>2026-04-11</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/organizing-agent-sessions</loc><lastmod>2026-08-21</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/reflections-on-a-good-life</loc><lastmod>2026-04-08</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/several-observations-about-myself-and-the-world</loc><lastmod>2026-03-28</lastmod></url>
-  <url><loc>https://bryantchen.cc/zh/posts/vibehacks-judge-notes</loc><lastmod>2026-08-31</lastmod></url>
-  <url><loc>https://bryantchen.cc/en</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/thoughts</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/projects</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/about</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/evolution</loc><lastmod>2026-09-20</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/adsterra-integration-guide</loc><lastmod>2026-04-16</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/building-this-site</loc><lastmod>2026-03-21</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/day-60-of-solo-company</loc><lastmod>2026-03-23</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/entrepreneurship-three-axes</loc><lastmod>2026-03-26</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/indie-maker-w26</loc><lastmod>2026-07-27</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/indie-maker-w27</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/indie-maker-w28</loc><lastmod>2026-08-10</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/indie-maker-w29</loc><lastmod>2026-08-17</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/indie-maker-w30</loc><lastmod>2026-08-24</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/indie-maker-w32</loc><lastmod>2026-09-07</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/ios-proxy-client-pitfalls</loc><lastmod>2026-04-16</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/milestone-first-paid-revenue</loc><lastmod>2026-04-11</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/organizing-agent-sessions</loc><lastmod>2026-08-21</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/reflections-on-a-good-life</loc><lastmod>2026-04-08</lastmod></url>
-  <url><loc>https://bryantchen.cc/en/posts/several-observations-about-myself-and-the-world</loc><lastmod>2026-03-28</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bryantchen.cc/zh</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/thoughts</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/thoughts"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/thoughts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/thoughts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/thoughts"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/thoughts</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/thoughts"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/thoughts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/thoughts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/thoughts"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/thoughts</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/thoughts"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/thoughts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/thoughts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/thoughts"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/talks</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/talks"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/talks"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/talks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/talks"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/talks</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/talks"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/talks"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/talks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/talks"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/talks</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/talks"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/talks"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/talks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/talks"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/projects</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/projects"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/projects"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/projects</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/projects"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/projects"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/projects</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/projects"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/projects"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/about</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/about"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/about</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/about"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/about</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/about"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/evolution</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/evolution"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/evolution"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/evolution"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/evolution"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/evolution</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/evolution"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/evolution"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/evolution"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/evolution"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/evolution</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/evolution"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/evolution"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/evolution"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/evolution"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/adsterra-integration-guide</loc>
+    <lastmod>2026-04-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/adsterra-integration-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/adsterra-integration-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/adsterra-integration-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/adsterra-integration-guide"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/adsterra-integration-guide</loc>
+    <lastmod>2026-04-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/adsterra-integration-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/adsterra-integration-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/adsterra-integration-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/adsterra-integration-guide"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/adsterra-integration-guide</loc>
+    <lastmod>2026-04-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/adsterra-integration-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/adsterra-integration-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/adsterra-integration-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/adsterra-integration-guide"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/apple-icp-exemption-offline-app</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/apple-icp-exemption-offline-app"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/apple-icp-exemption-offline-app"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/apple-icp-exemption-offline-app"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/apple-icp-exemption-offline-app</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/apple-icp-exemption-offline-app"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/apple-icp-exemption-offline-app"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/apple-icp-exemption-offline-app"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/building-this-site</loc>
+    <lastmod>2026-03-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/building-this-site"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/building-this-site"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/building-this-site"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/building-this-site"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/building-this-site</loc>
+    <lastmod>2026-03-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/building-this-site"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/building-this-site"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/building-this-site"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/building-this-site"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/building-this-site</loc>
+    <lastmod>2026-03-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/building-this-site"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/building-this-site"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/building-this-site"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/building-this-site"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/colorwander-instagram-signup-tip</loc>
+    <lastmod>2026-09-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/colorwander-instagram-signup-tip"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/colorwander-instagram-signup-tip"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/colorwander-instagram-signup-tip"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/colorwander-instagram-signup-tip"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/colorwander-instagram-signup-tip</loc>
+    <lastmod>2026-09-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/colorwander-instagram-signup-tip"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/colorwander-instagram-signup-tip"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/colorwander-instagram-signup-tip"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/colorwander-instagram-signup-tip"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/colorwander-instagram-signup-tip</loc>
+    <lastmod>2026-09-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/colorwander-instagram-signup-tip"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/colorwander-instagram-signup-tip"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/colorwander-instagram-signup-tip"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/colorwander-instagram-signup-tip"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/day-60-of-solo-company</loc>
+    <lastmod>2026-03-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/day-60-of-solo-company"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/day-60-of-solo-company"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/day-60-of-solo-company"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/day-60-of-solo-company"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/day-60-of-solo-company</loc>
+    <lastmod>2026-03-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/day-60-of-solo-company"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/day-60-of-solo-company"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/day-60-of-solo-company"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/day-60-of-solo-company"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/day-60-of-solo-company</loc>
+    <lastmod>2026-03-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/day-60-of-solo-company"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/day-60-of-solo-company"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/day-60-of-solo-company"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/day-60-of-solo-company"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/entrepreneurship-three-axes</loc>
+    <lastmod>2026-03-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/entrepreneurship-three-axes"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/entrepreneurship-three-axes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/entrepreneurship-three-axes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/entrepreneurship-three-axes"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/entrepreneurship-three-axes</loc>
+    <lastmod>2026-03-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/entrepreneurship-three-axes"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/entrepreneurship-three-axes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/entrepreneurship-three-axes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/entrepreneurship-three-axes"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/entrepreneurship-three-axes</loc>
+    <lastmod>2026-03-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/entrepreneurship-three-axes"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/entrepreneurship-three-axes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/entrepreneurship-three-axes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/entrepreneurship-three-axes"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/indie-maker-w26</loc>
+    <lastmod>2026-07-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w26"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w26"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w26"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w26"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/indie-maker-w26</loc>
+    <lastmod>2026-07-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w26"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w26"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w26"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w26"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/indie-maker-w26</loc>
+    <lastmod>2026-07-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w26"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w26"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w26"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w26"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/indie-maker-w27</loc>
+    <lastmod>2026-08-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w27"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w27"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w27"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w27"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/indie-maker-w27</loc>
+    <lastmod>2026-08-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w27"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w27"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w27"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w27"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/indie-maker-w27</loc>
+    <lastmod>2026-08-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w27"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w27"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w27"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w27"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/indie-maker-w28</loc>
+    <lastmod>2026-08-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w28"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w28"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w28"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w28"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/indie-maker-w28</loc>
+    <lastmod>2026-08-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w28"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w28"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w28"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w28"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/indie-maker-w28</loc>
+    <lastmod>2026-08-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w28"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w28"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w28"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w28"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/indie-maker-w29</loc>
+    <lastmod>2026-08-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w29"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w29"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w29"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w29"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/indie-maker-w29</loc>
+    <lastmod>2026-08-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w29"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w29"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w29"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w29"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/indie-maker-w29</loc>
+    <lastmod>2026-08-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w29"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w29"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w29"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w29"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/indie-maker-w30</loc>
+    <lastmod>2026-08-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w30"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w30"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w30"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w30"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/indie-maker-w30</loc>
+    <lastmod>2026-08-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w30"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w30"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w30"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w30"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/indie-maker-w30</loc>
+    <lastmod>2026-08-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w30"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w30"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w30"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w30"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/indie-maker-w31</loc>
+    <lastmod>2026-08-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w31"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w31"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w31"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w31"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/indie-maker-w31</loc>
+    <lastmod>2026-08-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w31"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w31"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w31"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w31"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/indie-maker-w31</loc>
+    <lastmod>2026-08-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w31"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w31"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w31"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w31"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/indie-maker-w32</loc>
+    <lastmod>2026-09-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w32"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w32"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w32"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w32"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/indie-maker-w32</loc>
+    <lastmod>2026-09-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w32"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w32"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w32"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w32"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/indie-maker-w32</loc>
+    <lastmod>2026-09-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w32"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w32"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w32"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w32"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/indie-maker-w33</loc>
+    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w33"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w33"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w33"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w33"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/indie-maker-w33</loc>
+    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w33"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w33"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w33"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w33"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/indie-maker-w33</loc>
+    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/indie-maker-w33"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/indie-maker-w33"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/indie-maker-w33"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/indie-maker-w33"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/ios-proxy-client-pitfalls</loc>
+    <lastmod>2026-04-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/ios-proxy-client-pitfalls"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/ios-proxy-client-pitfalls"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/ios-proxy-client-pitfalls"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/ios-proxy-client-pitfalls"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/ios-proxy-client-pitfalls</loc>
+    <lastmod>2026-04-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/ios-proxy-client-pitfalls"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/ios-proxy-client-pitfalls"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/ios-proxy-client-pitfalls"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/ios-proxy-client-pitfalls"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/ios-proxy-client-pitfalls</loc>
+    <lastmod>2026-04-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/ios-proxy-client-pitfalls"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/ios-proxy-client-pitfalls"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/ios-proxy-client-pitfalls"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/ios-proxy-client-pitfalls"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/milestone-first-paid-revenue</loc>
+    <lastmod>2026-04-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/milestone-first-paid-revenue"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/milestone-first-paid-revenue"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/milestone-first-paid-revenue"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/milestone-first-paid-revenue"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/milestone-first-paid-revenue</loc>
+    <lastmod>2026-04-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/milestone-first-paid-revenue"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/milestone-first-paid-revenue"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/milestone-first-paid-revenue"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/milestone-first-paid-revenue"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/milestone-first-paid-revenue</loc>
+    <lastmod>2026-04-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/milestone-first-paid-revenue"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/milestone-first-paid-revenue"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/milestone-first-paid-revenue"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/milestone-first-paid-revenue"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/organizing-agent-sessions</loc>
+    <lastmod>2026-08-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/organizing-agent-sessions"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/organizing-agent-sessions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/organizing-agent-sessions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/organizing-agent-sessions"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/organizing-agent-sessions</loc>
+    <lastmod>2026-08-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/organizing-agent-sessions"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/organizing-agent-sessions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/organizing-agent-sessions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/organizing-agent-sessions"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/organizing-agent-sessions</loc>
+    <lastmod>2026-08-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/organizing-agent-sessions"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/organizing-agent-sessions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/organizing-agent-sessions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/organizing-agent-sessions"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/reflections-on-a-good-life</loc>
+    <lastmod>2026-04-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/reflections-on-a-good-life"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/reflections-on-a-good-life"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/reflections-on-a-good-life"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/reflections-on-a-good-life"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/reflections-on-a-good-life</loc>
+    <lastmod>2026-04-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/reflections-on-a-good-life"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/reflections-on-a-good-life"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/reflections-on-a-good-life"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/reflections-on-a-good-life"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/reflections-on-a-good-life</loc>
+    <lastmod>2026-04-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/reflections-on-a-good-life"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/reflections-on-a-good-life"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/reflections-on-a-good-life"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/reflections-on-a-good-life"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/several-observations-about-myself-and-the-world</loc>
+    <lastmod>2026-03-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/several-observations-about-myself-and-the-world"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/several-observations-about-myself-and-the-world"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/several-observations-about-myself-and-the-world"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/several-observations-about-myself-and-the-world"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/several-observations-about-myself-and-the-world</loc>
+    <lastmod>2026-03-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/several-observations-about-myself-and-the-world"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/several-observations-about-myself-and-the-world"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/several-observations-about-myself-and-the-world"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/several-observations-about-myself-and-the-world"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/several-observations-about-myself-and-the-world</loc>
+    <lastmod>2026-03-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/several-observations-about-myself-and-the-world"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/several-observations-about-myself-and-the-world"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/several-observations-about-myself-and-the-world"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/several-observations-about-myself-and-the-world"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh/posts/vibehacks-judge-notes</loc>
+    <lastmod>2026-08-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/vibehacks-judge-notes"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/vibehacks-judge-notes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/vibehacks-judge-notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/vibehacks-judge-notes"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/zh-tw/posts/vibehacks-judge-notes</loc>
+    <lastmod>2026-08-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/vibehacks-judge-notes"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/vibehacks-judge-notes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/vibehacks-judge-notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/vibehacks-judge-notes"/>
+  </url>
+  <url>
+    <loc>https://bryantchen.cc/en/posts/vibehacks-judge-notes</loc>
+    <lastmod>2026-08-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bryantchen.cc/zh/posts/vibehacks-judge-notes"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://bryantchen.cc/zh-tw/posts/vibehacks-judge-notes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bryantchen.cc/en/posts/vibehacks-judge-notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bryantchen.cc/zh/posts/vibehacks-judge-notes"/>
+  </url>
 </urlset>

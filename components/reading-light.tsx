@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
-import type { Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { type Theme } from "@/lib/theme";
 
 export function ReadingLight({ lang, theme, toggle }: {
@@ -42,10 +42,9 @@ export function ReadingLight({ lang, theme, toggle }: {
   }
 
   const isOn = theme !== "dark";
-  const label = lang === "zh" ? "阅读灯" : "Reading light";
-  const hint = lang === "zh"
-    ? `点击或轻拉${isOn ? "关灯" : "开灯"}`
-    : `Click or pull to turn ${isOn ? "off" : "on"}`;
+  const ui = getDictionary(lang).ui;
+  const label = ui.readingLight;
+  const hint = isOn ? ui.readingLightOff : ui.readingLightOn;
 
   return (
     <div className="reading-light" style={{ "--pull": `${pull}px` } as CSSProperties}>

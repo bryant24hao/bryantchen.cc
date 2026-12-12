@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getDictionary, isValidLocale, type Locale } from "@/lib/i18n";
 
 const SOLO_START = new Date("2026-01-22T00:00:00+08:00").getTime();
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -19,6 +20,8 @@ function getDays() {
 export function SoloCounter({ lang }: { lang: string }) {
   const [days, setDays] = useState<number | null>(null);
   const [unitIndex, setUnitIndex] = useState(0);
+  const locale: Locale = isValidLocale(lang) ? lang : "zh";
+  const ui = getDictionary(locale).ui;
 
   useEffect(() => {
     setDays(getDays());
@@ -28,7 +31,6 @@ export function SoloCounter({ lang }: { lang: string }) {
 
   if (days === null) return null;
 
-  const label = lang === "zh" ? "一人公司" : "Solo Company";
   const unit = UNITS[unitIndex];
 
   const cycle = () => setUnitIndex((i) => (i + 1) % UNITS.length);
@@ -38,7 +40,7 @@ export function SoloCounter({ lang }: { lang: string }) {
       className="font-mono text-sm text-neutral-400 dark:text-neutral-500 cursor-pointer select-none tabular-nums"
       role="button"
       tabIndex={0}
-      aria-label={lang === "zh" ? "切换时间单位" : "Switch time unit"}
+      aria-label={ui.switchTimeUnit}
       onClick={cycle}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -47,7 +49,7 @@ export function SoloCounter({ lang }: { lang: string }) {
         }
       }}
     >
-      {label} {unit.name} {(days / unit.days).toFixed(unit.digits)}
+      {ui.soloCompany} {unit.name} {(days / unit.days).toFixed(unit.digits)}
     </p>
   );
 }

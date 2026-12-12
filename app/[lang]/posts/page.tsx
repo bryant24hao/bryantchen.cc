@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getPosts } from "@/lib/content";
-import { getDictionary, locales, type Locale } from "@/lib/i18n";
+import { buildAlternates, getDictionary, type Locale } from "@/lib/i18n";
 import { PostCard } from "@/components/post-card";
 
 interface PageProps {
@@ -9,8 +9,9 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang: l } = await params;
-  const t = getDictionary(l as Locale).posts;
-  return { title: t.title };
+  const lang = l as Locale;
+  const t = getDictionary(lang).posts;
+  return { title: t.title, alternates: buildAlternates(lang, "/posts") };
 }
 
 export default async function PostsPage({ params }: PageProps) {

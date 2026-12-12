@@ -2,27 +2,39 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { generateShareCard, type ShareCardData } from "@/lib/share-canvas";
+import { getDictionary, isValidLocale, type Locale } from "@/lib/i18n";
 
 interface ShareCardProps extends ShareCardData {
   onClose: () => void;
 }
 
 export function ShareCard(props: ShareCardProps) {
-  const { onClose, type, content, title, description, date, url } = props;
+  const { onClose, type, content, title, description, date, url, lang } = props;
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [canShare, setCanShare] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const scrollYRef = useRef(0);
 
+  const locale: Locale = isValidLocale(lang ?? "") ? (lang as Locale) : "zh";
+  const ui = getDictionary(locale).ui;
+
   // Generate the card image
   useEffect(() => {
     try {
-      const src = generateShareCard({ type, content, title, description, date, url });
+      const src = generateShareCard({
+        type,
+        content,
+        title,
+        description,
+        date,
+        url,
+        lang: locale,
+      });
       setImageSrc(src);
     } catch {
       // Canvas generation failed silently
     }
-  }, [type, content, title, description, date, url]);
+  }, [type, content, title, description, date, url, locale]);
 
   // Check Web Share API support
   useEffect(() => {
@@ -150,7 +162,7 @@ export function ShareCard(props: ShareCardProps) {
           userSelect: "none",
         }}
       >
-        长按图片保存
+        {ui.shareHint}
       </p>
 
       {/* Card image — intentionally using <img> for mobile long-press save support */}
@@ -187,7 +199,7 @@ export function ShareCard(props: ShareCardProps) {
             cursor: "pointer",
           }}
         >
-          分享
+          {ui.shareButton}
         </button>
       )}
     </div>

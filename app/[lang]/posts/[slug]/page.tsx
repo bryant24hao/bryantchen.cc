@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPosts, getPostBySlug, formatDate } from "@/lib/content";
-import { locales, type Locale } from "@/lib/i18n";
+import { buildAlternates, locales, type Locale } from "@/lib/i18n";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
@@ -50,9 +50,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang: l, slug } = await params;
-  const post = getPostBySlug(l as Locale, slug);
+  const lang = l as Locale;
+  const post = getPostBySlug(lang, slug);
   if (!post) return {};
-  return { title: post.title, description: post.description };
+  const availableLocales = locales.filter((locale) => Boolean(getPostBySlug(locale, slug)));
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: buildAlternates(lang, `/posts/${slug}`, availableLocales),
+  };
 }
 
 export default async function PostPage({ params }: PageProps) {

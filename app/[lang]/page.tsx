@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { getThoughts, getPosts } from "@/lib/content";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { buildAlternates, getDictionary, type Locale } from "@/lib/i18n";
 import { ThoughtCard } from "@/components/thought-card";
 import { PostCard } from "@/components/post-card";
 import { ProfileIntro } from "@/components/profile-intro";
@@ -12,10 +13,18 @@ interface PageProps {
   params: Promise<{ lang: string }>;
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { lang } = await params;
+  return {
+    alternates: buildAlternates(lang as Locale, ""),
+  };
+}
+
 export default async function Home({ params }: PageProps) {
   const { lang: langParam } = await params;
   const lang = langParam as Locale;
-  const t = getDictionary(lang).home;
+  const dict = getDictionary(lang);
+  const t = dict.home;
   const thoughts = getThoughts(lang).slice(0, 5);
   const posts = getPosts(lang).slice(0, 3);
 
@@ -35,7 +44,7 @@ export default async function Home({ params }: PageProps) {
       <div className="mb-10 overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-800">
         <Image
           src="/images/brand/blog-cover-hero-v1.png"
-          alt={lang === "zh" ? "Bryant Chen 博客品牌封面" : "Bryant Chen blog brand cover"}
+          alt={dict.ui.brandCoverAlt}
           width={1500}
           height={900}
           sizes="(max-width: 767px) calc(100vw - 3rem), 672px"
