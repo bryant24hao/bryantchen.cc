@@ -3,8 +3,7 @@ import { getThoughts } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { ThoughtCard } from "@/components/thought-card";
 import { compileMDX } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
-import remarkBreaks from "remark-breaks";
+import { thoughtMdxOptions, thoughtMdxComponents } from "@/lib/thought-mdx";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -26,7 +25,8 @@ export default async function ThoughtsPage({ params }: PageProps) {
     thoughts.map(async (thought) => {
       const { content: rendered } = await compileMDX({
         source: thought.content,
-        options: { mdxOptions: { remarkPlugins: [remarkGfm, remarkBreaks] } },
+        options: thoughtMdxOptions,
+        components: thoughtMdxComponents,
       });
       return { ...thought, rendered };
     })
