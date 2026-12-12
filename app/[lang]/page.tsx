@@ -6,8 +6,7 @@ import { ThoughtCard } from "@/components/thought-card";
 import { PostCard } from "@/components/post-card";
 import { ProfileIntro } from "@/components/profile-intro";
 import { compileMDX } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
-import remarkBreaks from "remark-breaks";
+import { thoughtMdxOptions, thoughtMdxComponents } from "@/lib/thought-mdx";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -24,7 +23,8 @@ export default async function Home({ params }: PageProps) {
     thoughts.map(async (thought) => {
       const { content: rendered } = await compileMDX({
         source: thought.content,
-        options: { mdxOptions: { remarkPlugins: [remarkGfm, remarkBreaks] } },
+        options: thoughtMdxOptions,
+        components: thoughtMdxComponents,
       });
       return { ...thought, rendered };
     })
