@@ -14,7 +14,7 @@ draft: false
 
 需求很簡單：
 
-- 寫 Markdown，push 到 git，自動釋出
+- 寫 Markdown，push 到 git，自動發布
 - 不要 CMS，不要資料庫
 - 視覺極簡，黑白灰
 - 支援中英文雙語
@@ -25,7 +25,7 @@ draft: false
 | 決策 | 選擇 | 理由 |
 |------|------|------|
 | 框架 | Next.js (App Router) | 支援 MDX、靜態生成、未來易擴充 |
-| 部署 | Vercel | push 即釋出，免費 SSL |
+| 部署 | Vercel | push 即發布，免費 SSL |
 | 內容 | `content/` 目錄下的 .md/.mdx | 無資料庫，git 驅動 |
 | MDX 渲染 | next-mdx-remote + gray-matter | 需要 frontmatter 解析 |
 | 樣式 | Tailwind CSS v4 | 極簡站不需要元件庫 |
@@ -182,7 +182,7 @@ gh repo create bryant24hao/bryantchen.cc --public --source . --push
 
 ## 寫作工作流
 
-現在釋出內容只需要：
+現在發布內容只需要：
 
 ```bash
 # 1. 新建文件

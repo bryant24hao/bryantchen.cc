@@ -38,7 +38,20 @@ const EXTRA_REPLACEMENTS = [
   [/易擴充套件/g, "易擴充"],
   [/可擴充套件/g, "可擴充"],
   [/擴充套件性/g, "擴充性"],
+  // Taiwan preferred vocabulary
+  [/運營/g, "營運"],
+  [/运营/g, "營運"],
+  [/賬號/g, "帳號"],
+  [/账号/g, "帳號"],
+  [/釋出/g, "發布"],
+  [/移动端/g, "行動端"],
+  [/移動端/g, "行動端"],
+  [/硅谷/g, "矽谷"],
 ];
+
+/** Bare URL: stop before whitespace, markdown delimiters, or any non-ASCII (CJK/punct). */
+const BARE_URL_RE =
+  /https?:\/\/[A-Za-z0-9\-._~:/?#\[\]@!$&'*+,;=%]+/g;
 
 function rewriteSiteZhLinks(url) {
   return url
@@ -73,12 +86,17 @@ function protectSegments(text) {
       return `${open}${convertedLabel}${mid}${urlKey}${close}`;
     }
   );
-  // bare URLs
-  out = out.replace(/https?:\/\/[^\s)<\]"']+/g, (m) =>
-    stash(m, { rewriteLink: true })
-  );
+  // bare URLs — ASCII-only path so trailing CJK / Chinese punctuation is not swallowed
+  out = out.replace(BARE_URL_RE, (m) => {
+    // Trim trailing ASCII punctuation that is usually prose, not part of the URL
+    const trimmed = m.replace(/[.,;:!?]+$/g, "");
+    return stash(trimmed, { rewriteLink: true }) + m.slice(trimmed.length);
+  });
   // absolute asset paths
-  out = out.replace(/\/(?:images|talk|resume)\/[^\s)<\]"']+/g, (m) => stash(m));
+  out = out.replace(
+    /\/(?:images|talk|resume)\/[A-Za-z0-9\-._~/%]+/g,
+    (m) => stash(m)
+  );
 
   return { text: out, slots };
 }

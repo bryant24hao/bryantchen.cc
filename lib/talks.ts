@@ -26,7 +26,7 @@ export const talks: TalkEntry[] = [
     },
     description: {
       zh: "Coding Agent 负责写产品，Personal Agent 负责运营、数据、反馈、内容、日程和生活杂事。一个主控加二十多个专职 bot，一个 bot 只做一件事。",
-      "zh-tw": "Coding Agent 負責寫產品，Personal Agent 負責運營、資料、回饋、內容、日程和生活雜事。一個主控加二十多個專職 bot，一個 bot 只做一件事。",
+      "zh-tw": "Coding Agent 負責寫產品，Personal Agent 負責營運、資料、回饋、內容、日程和生活雜事。一個主控加二十多個專職 bot，一個 bot 只做一件事。",
       en: "A Coding Agent writes the product. A Personal Agent handles ops, data, feedback, content, calendar, and everyday life. One lead, twenty-plus specialist bots, each doing one job.",
     },
   },

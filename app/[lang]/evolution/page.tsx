@@ -75,12 +75,12 @@ const timeline: TimelineEntry[] = [
     date: "2026-03-23",
     title: {
       zh: "移动端适配 + 年龄进度条",
-      "zh-tw": "移動端適配 + 年齡進度條",
+      "zh-tw": "行動端適配 + 年齡進度條",
       en: "Mobile Polish + Age Progress Bar",
     },
     description: {
       zh: "修复移动端长链接溢出。新增年龄进度条，点击可切换为预期剩余时间。一人公司天数计时器上线。",
-      "zh-tw": "修復移動端長連結溢位。新增年齡進度條，點選可切換為預期剩餘時間。一人公司天數計時器上線。",
+      "zh-tw": "修復行動端長連結溢位。新增年齡進度條，點選可切換為預期剩餘時間。一人公司天數計時器上線。",
       en: "Fixed long URL overflow on mobile. Added age progress bar — click to toggle life expectancy countdown. Solo company day counter launched.",
     },
   },
