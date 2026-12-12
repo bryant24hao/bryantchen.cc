@@ -1,17 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 const COUNTER_API = "https://stats.bryantchen.cc";
 
 interface Props {
-  locale: "zh" | "en";
+  locale: Locale;
 }
 
 export function VisitorCounter({ locale }: Props) {
   const [stats, setStats] = useState<{ total: number; today: number } | null>(
     null
   );
+  const ui = getDictionary(locale).ui;
 
   useEffect(() => {
     const visited = sessionStorage.getItem("visited");
@@ -36,9 +38,9 @@ export function VisitorCounter({ locale }: Props) {
 
   return (
     <p className="font-mono text-sm text-neutral-400 dark:text-neutral-500 tabular-nums">
-      {locale === "zh"
-        ? `${stats.total.toLocaleString()} 位访客到过这里`
-        : `${stats.total.toLocaleString()} visitors have been here`}
+      {locale === "en"
+        ? `${stats.total.toLocaleString()} ${ui.visitors}`
+        : `${stats.total.toLocaleString()} ${ui.visitors}`}
     </p>
   );
 }

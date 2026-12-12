@@ -3,7 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 
 const contentDir = path.join(process.cwd(), "content");
-const locales = ["zh", "en"];
+const locales = ["zh", "zh-tw", "en"];
 const baseUrl = "https://bryantchen.cc";
 const FEED_ITEMS_LIMIT = 30;
 
@@ -12,6 +12,11 @@ const siteInfo = {
     title: "Bryant Chen",
     description: "Bryant 的个人网站 — 独立开发、AI、产品思考",
     language: "zh-CN",
+  },
+  "zh-tw": {
+    title: "Bryant Chen",
+    description: "Bryant 的個人網站 — 獨立開發、AI、產品思考",
+    language: "zh-TW",
   },
   en: {
     title: "Bryant Chen",
@@ -149,4 +154,6 @@ for (const locale of locales) {
   fs.writeFileSync(path.join(dir, "feed.xml"), rss);
 }
 
-console.log("RSS feeds generated: /zh/feed.xml, /en/feed.xml");
+console.log(
+  "RSS feeds generated: /zh/feed.xml, /zh-tw/feed.xml, /en/feed.xml"
+);

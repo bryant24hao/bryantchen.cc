@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import type { Locale } from "./i18n";
+import { isChineseLocale, localeDateLocale, type Locale } from "./i18n";
 
 const contentDir = path.join(process.cwd(), "content");
 
@@ -139,7 +139,7 @@ function stripMarkdown(text: string): string {
 
 function countWords(text: string, locale: Locale): number {
   const cleaned = stripMarkdown(text);
-  if (locale === "zh") {
+  if (isChineseLocale(locale)) {
     const cjk = (cleaned.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) || []).length;
     const eng = (cleaned.match(/[a-zA-Z]+/g) || []).length;
     return cjk + eng;
@@ -156,13 +156,14 @@ function parseDate(dateStr: string): Date {
 export function formatDate(dateStr: string, locale: Locale): string {
   const date = parseDate(dateStr);
   const hasTime = dateStr.includes("T");
-  const datePart = date.toLocaleDateString(locale === "zh" ? "zh-CN" : "en-US", {
+  const intlLocale = localeDateLocale[locale];
+  const datePart = date.toLocaleDateString(intlLocale, {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
   if (!hasTime) return datePart;
-  const timePart = date.toLocaleTimeString(locale === "zh" ? "zh-CN" : "en-US", {
+  const timePart = date.toLocaleTimeString(intlLocale, {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,

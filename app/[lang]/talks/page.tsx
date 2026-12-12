@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { buildAlternates, getDictionary, type Locale } from "@/lib/i18n";
 import { getTalks } from "@/lib/talks";
 import { TalkCard } from "@/components/talk-card";
 
@@ -9,8 +9,9 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang: l } = await params;
-  const t = getDictionary(l as Locale).talks;
-  return { title: t.title };
+  const lang = l as Locale;
+  const t = getDictionary(lang).talks;
+  return { title: t.title, alternates: buildAlternates(lang, "/talks") };
 }
 
 export default async function TalksPage({ params }: PageProps) {

@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { ShareCard } from "./share-card";
+import { getDictionary, isValidLocale, type Locale } from "@/lib/i18n";
 
 interface PostShareButtonProps {
   title: string;
@@ -21,6 +22,8 @@ export function PostShareButton({
   lang,
 }: PostShareButtonProps) {
   const [open, setOpen] = useState(false);
+  const locale: Locale = isValidLocale(lang) ? lang : "zh";
+  const ui = getDictionary(locale).ui;
 
   const handleOpen = useCallback(() => setOpen(true), []);
   const handleClose = useCallback(() => setOpen(false), []);
@@ -56,7 +59,7 @@ export function PostShareButton({
           <polyline points="16 6 12 2 8 6" />
           <line x1="12" y1="2" x2="12" y2="15" />
         </svg>
-        分享这篇文章
+        {ui.shareArticle}
       </button>
 
       {open && (

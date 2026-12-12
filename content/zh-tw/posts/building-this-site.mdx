@@ -1,0 +1,216 @@
+---
+title: 搭建這個網站
+date: "2026-03-21T04:30:00"
+description: 一個晚上，一個命令列視窗，和 AI 聊了幾句，個人網站就上線了。完整記錄從規劃到部署的全過程。
+tags: ["web", "building"]
+draft: false
+---
+
+做一個個人網站的念頭大概從好幾年前就有了。2022 年買了域名，但一直沒有真正動手。這次不一樣——一個晚上，一個命令列視窗，和 AI 聊了幾句，網站就上線了。
+
+這篇文章完整記錄了從技術選型到部署上線的全過程。
+
+## 我想要什麼
+
+需求很簡單：
+
+- 寫 Markdown，push 到 git，自動釋出
+- 不要 CMS，不要資料庫
+- 視覺極簡，黑白灰
+- 支援中英文雙語
+- 維護成本趨近於零
+
+## 技術選型
+
+| 決策 | 選擇 | 理由 |
+|------|------|------|
+| 框架 | Next.js (App Router) | 支援 MDX、靜態生成、未來易擴充 |
+| 部署 | Vercel | push 即釋出，免費 SSL |
+| 內容 | `content/` 目錄下的 .md/.mdx | 無資料庫，git 驅動 |
+| MDX 渲染 | next-mdx-remote + gray-matter | 需要 frontmatter 解析 |
+| 樣式 | Tailwind CSS v4 | 極簡站不需要元件庫 |
+| 程式碼高亮 | sugar-high | 1KB，零配置 |
+| 包管理 | pnpm | 快 |
+
+沒有選 Hexo、Hugo 之類的靜態部落格生成器，因為 Next.js 給了更大的靈活性——以後想加評論、訂閱、OG 圖片生成都很方便。
+
+## 專案結構
+
+```
+bryantchen.cc/
+├── app/
+│   ├── layout.tsx              # 根布局
+│   ├── [lang]/                 # 多语言路由
+│   │   ├── layout.tsx          # 语言布局（导航、页脚）
+│   │   ├── page.tsx            # 首页
+│   │   ├── thoughts/page.tsx   # 碎碎念列表
+│   │   ├── posts/
+│   │   │   ├── page.tsx        # 文章列表
+│   │   │   └── [slug]/page.tsx # 单篇文章
+│   │   ├── projects/page.tsx   # 项目展示
+│   │   └── about/page.tsx      # 关于
+├── content/
+│   ├── zh/                     # 中文内容
+│   │   ├── thoughts/           # 碎碎念
+│   │   └── posts/              # 文章
+│   └── en/                     # 英文内容
+│       ├── thoughts/
+│       └── posts/
+├── lib/
+│   ├── content.ts              # 内容读取解析
+│   ├── i18n.ts                 # 多语言字典
+│   └── projects.ts             # 项目数据
+├── components/                 # UI 组件
+├── middleware.ts               # 语言重定向
+└── next.config.ts
+```
+
+## 內容模型
+
+### 碎碎念
+
+短內容，沒有標題，檔名即 slug：
+
+```markdown
+// content/zh/thoughts/2026-03-21-hello.md
+---
+date: "2026-03-21"
+tags: ["life"]
+---
+想说的话写在这里，几句话为主。
+```
+
+### 文章
+
+長內容，有標題和摘要：
+
+```markdown
+// content/zh/posts/some-post.mdx
+---
+title: "文章标题"
+date: "2026-03-21"
+description: "一句话摘要"
+tags: ["标签"]
+draft: false
+---
+正文内容，支持完整的 Markdown 和 MDX 语法...
+```
+
+`lib/content.ts` 在構建時讀取這些檔案，用 `gray-matter` 解析 frontmatter，按日期倒序排列。draft 為 true 的文章不會出現在生產環境。
+
+## 多語言實現
+
+這是這個網站架構上最有意思的部分。
+
+核心思路是用 Next.js App Router 的 `[lang]` 動態路由段：
+
+- `/zh/posts/xxx` 顯示中文
+- `/en/posts/xxx` 顯示英文
+- 訪問 `/` 自動重定向到 `/zh`
+
+```typescript
+// middleware.ts —— 自动重定向到默认语言
+export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const hasLocale = locales.some(
+    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
+  );
+  if (hasLocale) return;
+  // 重定向到中文
+  const url = request.nextUrl.clone();
+  url.pathname = `/${defaultLocale}${pathname}`;
+  return NextResponse.redirect(url);
+}
+```
+
+UI 文案（導航、標題、空狀態提示等）用一個字典物件管理，不依賴第三方 i18n 庫：
+
+```typescript
+// lib/i18n.ts
+const dictionaries = {
+  zh: {
+    nav: { thoughts: "碎碎念", posts: "文章", ... },
+    ...
+  },
+  en: {
+    nav: { thoughts: "thoughts", posts: "posts", ... },
+    ...
+  },
+};
+```
+
+內容按語言分目錄，各寫各的。不要求每篇都有對應翻譯——中文寫了但英文沒寫，英文站那邊就不顯示，不會報錯。
+
+導航欄右上角有一個語言切換連結，點一下在中英文之間切換。
+
+## 部署
+
+部署分三步，總共不到 10 分鐘：
+
+**1. 推到 GitHub**
+
+```bash
+git init && git add -A && git commit -m "Initial commit"
+gh repo create bryant24hao/bryantchen.cc --public --source . --push
+```
+
+**2. Vercel 匯入**
+
+開啟 Vercel，選 GitHub 倉庫，點 Deploy。Next.js 專案自動識別，不用配置。
+
+**3. 域名配置**
+
+在 Vercel Settings → Domains 新增 `bryantchen.cc`，然後在 Cloudflare DNS 加兩條記錄：
+
+| Type | Name | Value |
+|------|------|-------|
+| A | @ | Vercel 給的 IP |
+| CNAME | www | Vercel 給的專屬地址 |
+
+注意 Proxy status 要設成 **DNS only**（灰色雲朵），讓 Vercel 自己管 SSL。
+
+幾分鐘後 SSL 自動簽發，網站在自定義域名上線。
+
+## 安全加固
+
+靜態網站攻擊面小，但還是做了幾個防禦性措施：
+
+- **locale 引數校驗**——非法路徑直接 404，防路徑遍歷
+- **安全響應頭**—— `X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`Permissions-Policy`
+- **.env 防洩漏**——gitignore 覆蓋無後綴的 `.env`
+- **隱私檢查**——每次 commit 前掃描真實 IP、密碼、API key
+
+## 寫作工作流
+
+現在釋出內容只需要：
+
+```bash
+# 1. 新建文件
+vim content/zh/thoughts/2026-03-22-some-thought.md
+
+# 2. 写内容（frontmatter + 正文）
+
+# 3. 发布
+git add content/ && git commit -m "新碎碎念" && git push
+```
+
+Vercel 收到 push 後約 30 秒自動構建部署。整個過程不需要開啟任何後臺管理介面。
+
+## 後續計劃
+
+MVP 上線了，後面想加的東西：
+
+- RSS feed
+- OG 圖片自動生成
+- Giscus 評論（基於 GitHub Discussions）
+- 郵件訂閱
+- 全文搜尋
+- 標籤篩選
+
+但不急。先有內容，再完善功能。
+
+## 最後
+
+從有想法到上線，用了一個晚上。以前覺得搭個人網站是個大工程，現在回頭看，真正的門檻不是技術，而是動手。工具已經好到這個程度了——寫幾句需求，AI 幫你搭骨架，你填內容就好。
+
+如果你也一直想做一個自己的網站，現在就是最好的時候。

@@ -1,0 +1,108 @@
+---
+title: 離線 App 不備案也能上中國區：我申請 ICP 豁免的全過程（4 天搞定）
+date: "2026-11-03T22:30:00"
+description: 離線 App 沒有自建後端、沒有賬號系統時，如何向蘋果申請中國大陸 ICP 備案例外，從 Contact Us 到宣告信上傳、批准與狀態同步的完整記錄。
+tags: ["iOS", "App Store", "獨立開發"]
+draft: false
+---
+
+我的一款離線 App 10 月 30 日過審，美區、臺灣、日本都上架了，唯獨中國大陸一直搜不到。在 App Store Connect 的 Pricing and Availability 裡一看，中國大陸顯示 **ICP Filing Number Missing**。
+
+![中國大陸顯示 ICP Filing Number Missing](/images/posts/apple-icp-exemption-offline-app-01-availability.png)
+
+*圖：Pricing and Availability 裡，中國大陸狀態為 ICP Filing Number Missing*
+
+我的 App 可以離線使用：沒有自己的伺服器，沒有賬號系統，健康資料只存在本地，付費只走 StoreKit。所以我沒有去辦 ICP 備案，而是向蘋果申請了豁免。
+
+## 1. 先確認自己符合條件（10/30）
+
+我先把程式碼過了一遍，確認沒有自建後端，也沒有第三方統計或廣告 SDK 在上傳資料。地圖和城市名用的是蘋果自己的 Apple Maps 和逆地理編碼。
+
+注意：只要接了自己的後端，或者 Firebase、AdMob、各類統計 SDK，基本就得老老實實備案，不然以後可能被下架。
+
+## 2. 通過 Contact Us 提交申請（10/30）
+
+路徑是開發者網站的 Contact Us，選「有關 App 稽核的其他疑問」，寫清楚 App 名稱、App ID 和 Team ID，再說明 App 為什麼不需要聯網服務（沒有伺服器、沒有賬號、資料存在本地等）。提交後會拿到一個案例號。
+
+![Contact Us 選取子主題](/images/posts/apple-icp-exemption-offline-app-02-contact-us-subtopics.png)
+
+*圖：Contact Us → App 稽核 → 選取「有關 App 稽核的其他疑問」*
+
+![Contact Us 表單](/images/posts/apple-icp-exemption-offline-app-03-contact-us-form.png)
+
+*圖：填寫 Contact Us 表單（姓名與 Apple 賬戶已打碼）*
+
+## 3. 蘋果要求籤一份宣告信（11/3 上午）
+
+蘋果中國開發者支援回信，開了一個新的案例號，要求提供一份簽名的宣告信，內容包括：
+
+- Team ID
+- 開發者法定姓名
+- App ID
+- 手寫簽名，以及用正楷寫的姓名
+- 一段宣告，表示自己承擔相應的法律責任
+
+![顧問要求提供簽名宣告](/images/posts/apple-icp-exemption-offline-app-04-request-statement.png)
+
+*圖：顧問來信，列出宣告信需要包含的內容（Team ID、案例號已打碼）*
+
+我寫了中英雙語版，個人開發者用中文簽名就可以。我手邊沒有印表機，就直接在 iPhone 上用 PDF 的「標記」功能手寫簽名。姓名和日期可以直接列印在檔案上，只有簽名必須手寫。
+
+## 4. 通過安全連結上傳，再回復郵件（11/3 中午）
+
+蘋果會從 `AppleSupport@email.apple.com` 另外發一封郵件，裡面有上傳檔案的安全連結（30 天內有效）。先確認案例資訊，再選擇檔案上傳。
+
+![確認案例資訊](/images/posts/apple-icp-exemption-offline-app-05-confirm-case.png)
+
+*圖：上傳前確認案例（姓名、案例 ID、聯絡人已打碼；案例標題裡的 App ID 已打碼）*
+
+![選擇要上傳的宣告 PDF](/images/posts/apple-icp-exemption-offline-app-06-upload-file.png)
+
+*圖：選擇簽名後的宣告 PDF（檔名中的 Team ID、頁首姓名已打碼）*
+
+![上傳成功](/images/posts/apple-icp-exemption-offline-app-07-upload-success.png)
+
+*圖：檔案上傳成功（同樣打碼）*
+
+上傳成功後，記得回覆顧問的那封郵件，告訴她已經上傳了。
+
+![回覆顧問：已上傳宣告](/images/posts/apple-icp-exemption-offline-app-08-reply-uploaded.png)
+
+*圖：回覆 AppsCN_Support，說明已通過安全連結上傳（郵箱、姓名、Team ID 已打碼）*
+
+## 5. 批准（11/3 下午）
+
+同一天下午就收到了批准郵件。
+
+![ICP 豁免已批准](/images/posts/apple-icp-exemption-offline-app-09-approval-email.png)
+
+*圖：顧問確認已批准 App ID 的 ICP 備案豁免（案例號已打碼）*
+
+## 6. 等狀態同步（11/3 傍晚）
+
+剛批准時後臺還是顯示 Missing。
+
+![批准後仍顯示 Missing](/images/posts/apple-icp-exemption-offline-app-10-still-missing.png)
+
+*圖：批准後不久，Pricing and Availability 仍顯示 ICP Filing Number Missing*
+
+我問了顧問，她說狀態已經更新，同步最長要 24 小時；結果沒過多久後臺就顯示通過了。商店裡能搜到會比後臺再晚一些。
+
+![顧問：同步最長 24 小時](/images/posts/apple-icp-exemption-offline-app-11-sync-24h.png)
+
+*圖：顧問回覆：ICP 狀態已更新，同步最長可能需要 24 小時（案例號已打碼）*
+
+## 幾個坑
+
+- 後臺的「China Mainland ICP Filing Number → Set Up」不要填，那是給有真實備案號的 App 用的。
+
+![不要點 Set Up](/images/posts/apple-icp-exemption-offline-app-12-setup-do-not-fill.png)
+
+*圖：有真實備案號才填這裡；申請豁免的不要點 Set Up*
+
+- 網上有人建議先取消勾選中國大陸再重新勾選，不需要這麼做，等它同步就行。
+- 不要重複提交工單，有問題直接在原來的案例裡追問。
+
+## 小結
+
+整個流程從提交申請到批准用了 4 天，顧問回覆都很快。希望對同樣做離線 App 的朋友有幫助。

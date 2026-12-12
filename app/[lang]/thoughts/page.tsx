@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getThoughts } from "@/lib/content";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { buildAlternates, getDictionary, type Locale } from "@/lib/i18n";
 import { ThoughtCard } from "@/components/thought-card";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { thoughtMdxOptions, thoughtMdxComponents } from "@/lib/thought-mdx";
@@ -11,8 +11,9 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang: l } = await params;
-  const t = getDictionary(l as Locale).thoughts;
-  return { title: t.title };
+  const lang = l as Locale;
+  const t = getDictionary(lang).thoughts;
+  return { title: t.title, alternates: buildAlternates(lang, "/thoughts") };
 }
 
 export default async function ThoughtsPage({ params }: PageProps) {

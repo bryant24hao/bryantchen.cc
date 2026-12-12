@@ -1,18 +1,23 @@
 import Link from "next/link";
-import type { Locale } from "@/lib/i18n";
+import { getDictionary, type Locale, locales } from "@/lib/i18n";
+import { getPosts } from "@/lib/content";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function Footer({ lang }: { lang: Locale }) {
-  const otherLang = lang === "zh" ? "en" : "zh";
+  const ui = getDictionary(lang).ui;
+  const postSlugsByLocale = Object.fromEntries(
+    locales.map((locale) => [locale, getPosts(locale).map((p) => p.slug)])
+  ) as Record<Locale, string[]>;
 
   return (
-    <footer className="py-8 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+    <footer className="py-8 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-4 flex-wrap">
       <p className="text-sm text-neutral-500">Bryant Chen</p>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 flex-wrap justify-end">
         <Link
           href={`/${lang}/evolution`}
           className="text-sm text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
         >
-          {lang === "zh" ? "进化史" : "Evolution"}
+          {ui.evolution}
         </Link>
         <a
           href={`/${lang}/feed.xml`}
@@ -22,12 +27,7 @@ export function Footer({ lang }: { lang: Locale }) {
         >
           RSS
         </a>
-        <Link
-          href={`/${otherLang}`}
-          className="text-sm text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
-        >
-          {otherLang === "zh" ? "中文" : "English"}
-        </Link>
+        <LanguageSwitcher lang={lang} postSlugsByLocale={postSlugsByLocale} />
       </div>
     </footer>
   );

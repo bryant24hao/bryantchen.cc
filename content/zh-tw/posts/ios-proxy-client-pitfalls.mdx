@@ -1,0 +1,184 @@
+---
+title: iOS 翻牆客戶端避坑：為什麼免費 App 全軍覆沒，$2.99 就解決了
+date: "2026-04-16T12:00:00"
+description: VPS 自建代理，手機端連不上。換了 3 個免費 App 都失敗，最後發現是底層核心的相容性問題。完整排查過程、5 款 iOS 客戶端對比、以及一個關於「該省的錢」的教訓。
+tags: ["proxy", "ios", "indie-hacking", "build-in-public"]
+draft: false
+---
+
+> 本文基於我的實際踩坑經驗，由我和 Claude（AI）共創完成。技術細節均來自實際環境驗證。
+
+## 背景
+
+我在 VPS 上用 Xray 搭了代理，提供兩種協議：
+
+- **Shadowsocks**（SS）：經典方案，埠 `18388`
+- **VLESS Reality**：新一代方案，埠 `443`，偽裝成正常 HTTPS 流量
+
+Mac 端通過 SSH 隧道連線，一直很穩。但某天發現手機突然連不上了——而且是「一直都連不上」的那種。
+
+## 排查過程
+
+### 第一步：確認 VPS 沒問題
+
+SSH 登入 VPS，檢查三件事：
+
+```bash
+# Xray 在运行吗？
+systemctl status xray
+# ✅ active (running)
+
+# 端口在监听吗？
+ss -tlnp | grep xray
+# ✅ 18388 和 443 都在
+
+# VPS 能上网吗？
+curl -s -o /dev/null -w '%{http_code}' https://www.google.com
+# ✅ 200
+```
+
+VPS 沒問題。
+
+### 第二步：免費 App 輪番上陣
+
+手機上依次試了三個免費客戶端：
+
+| App | 結果 |
+|-----|------|
+| **Streisand** | SS 超時，VLESS 超時 |
+| **V2Box** | SS 超時，VLESS 超時 |
+| **Hiddify** | SS 超時，VLESS 超時 |
+
+全軍覆沒。
+
+### 第三步：Mac 上覆現
+
+我在 Mac 上裝了 `xray` 客戶端，直接測試代理是否能通：
+
+```bash
+# 测试 SS
+xray run -config ss-client.json &
+curl -x socks5://127.0.0.1:10808 https://ifconfig.me
+# ❌ 空响应，exit code 52
+
+# 测试 VLESS Reality
+xray run -config vless-client.json &
+curl -x socks5://127.0.0.1:10809 https://ifconfig.me
+# ✅ 返回 VPS IP
+```
+
+**發現一**：SS 從 Mac 也不通——說明是協議層面的問題，不是手機的問題。
+
+**發現二**：VLESS Reality 從 Mac 完全正常。
+
+### 第四步：VPS 本地環回測試
+
+在 VPS 上跑一個 xray 客戶端，連自己的 SS 埠（繞過外部網路）：
+
+```bash
+# VPS 本地 → localhost:18388 → 出口
+curl -x socks5://127.0.0.1:10900 http://httpbin.org/ip
+# ✅ 成功
+```
+
+VPS 本地 SS 是通的，但從外部連就不通——**GFW 精準攔截了 SS 協議流量。**
+
+### 第五步：定位 VLESS 的手機端問題
+
+VLESS Reality 從 Mac 通，從手機不通。三個免費 App 有什麼共同點？
+
+**它們都用 sing-box 作為底層核心。**
+
+sing-box 是一個開源的代理核心，支援多種協議。但它對 Xray 的 Reality 實現存在相容性問題，尤其是 `xtls-rprx-vision` 這個 flow 引數。
+
+## 最終解決
+
+換了 **Shadowrocket**（$2.99，美區 App Store），複製 VLESS Reality 連結，開啟 App 自動匯入，秒連。
+
+整個過程花了不到 30 秒。
+
+而之前折騰免費 App 花了兩個多小時。
+
+## 兩個核心結論
+
+### 1. Shadowsocks 已經不安全了
+
+GFW 能精準識別 SS 協議特徵並攔截。表現為：
+
+- TCP 握手成功（埠是通的）
+- 但協議層資料回不來（空響應）
+- 換任何客戶端都一樣
+
+如果你還在用 SS，建議儘快遷移到 VLESS Reality 或 Hysteria2。VLESS Reality 偽裝成正常的 HTTPS 流量（SNI 指向 microsoft.com 等大站），目前 GFW 無法識別。
+
+### 2. 免費 iOS 客戶端共享一個致命缺陷
+
+市面上主流免費客戶端的底層核心對比：
+
+| App | 底層核心 | VLESS Reality 相容性 |
+|-----|---------|---------------------|
+| Streisand | sing-box | ⚠️ 不相容 |
+| V2Box | sing-box | ⚠️ 不相容 |
+| Hiddify | sing-box | ⚠️ 不相容 |
+| Shadowrocket | 自研 | ✅ 完美 |
+| Surge 5 | 自研 | ✅ 完美 |
+
+所有免費 App 都依賴 sing-box，而 sing-box 與 Xray 的 Reality 實現有相容性問題。這不是某個 App 的 bug——是核心層面的問題，換再多免費 App 也一樣。
+
+## 5 款 iOS 代理客戶端全對比
+
+| | Shadowrocket | Surge 5 | Streisand | V2Box | Hiddify |
+|---|---|---|---|---|---|
+| **價格** | $2.99 買斷 | $49.99/年 | 免費 | 免費 | 免費開源 |
+| **底層核心** | 自研 | 自研 | sing-box | sing-box | sing-box |
+| **SS** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **VLESS Reality** | ✅ | ✅ | ⚠️ | ⚠️ | ⚠️ |
+| **Hysteria2** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **穩定性** | 高 | 高 | 中 | 中 | 低 |
+| **推薦度** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐ | ⭐ |
+
+**Shadowrocket 是價效比之王**：$2.99 一次性買斷，自研核心，協議支援全面，更新頻繁。Surge 功能更強但訂閱制，適合重度使用者。
+
+## 踩坑清單
+
+| 坑 | 表現 | 真實原因 | 解決方案 |
+|----|------|----------|----------|
+| SS 全面超時 | 所有客戶端連不上 | GFW 識別 SS 協議攔截 | 棄用 SS，改用 VLESS Reality |
+| 免費 App VLESS 超時 | Streisand/V2Box/Hiddify 全不行 | sing-box 核心與 Xray Reality 不相容 | 換 Shadowrocket |
+| `curl` 測埠通 ≠ 代理可用 | TCP 連線成功但代理不通 | TCP 握手不代表協議層正常 | 用 xray 客戶端實際測代理 |
+| Hiddify dev 版完全不可用 | 任何配置都連不上 | iOS dev 版 sing-box 核心有 bug | 不要用 dev 版 |
+| Xray 長時間執行退化 | 跑了 45 天后行為異常 | 程序狀態退化 | 定期 `systemctl restart xray` |
+
+## 推薦配置方案
+
+### 服務端
+
+- **協議**：VLESS + Reality（Xray 最新版）
+- **偽裝**：SNI 指向 `www.microsoft.com`
+- **埠**：443（看起來就是正常 HTTPS）
+
+### 客戶端
+
+- **Mac**：SSH 隧道 (`ssh -D 1080`) 或 xray 客戶端
+- **iOS**：Shadowrocket，匯入 `vless://` 連結即可
+
+### 匯入方式
+
+配置好服務端後，生成 `vless://` 分享連結。iOS 端複製連結，開啟 Shadowrocket 自動識別匯入。具體引數：
+
+```
+协议：VLESS
+安全：Reality
+传输：TCP
+Flow：xtls-rprx-vision
+SNI：www.microsoft.com
+Fingerprint：chrome
+```
+
+## 寫在最後
+
+在翻牆工具上花 $2.99 不是浪費——**它省掉的是兩小時的排查時間和三個不同 App 之間反覆橫跳的挫敗感**。
+
+免費工具不是不好用，而是當你的服務端用了較新的協議（比如 VLESS Reality），它們共享的底層核心就可能成為瓶頸。這種問題從 App 的介面上完全看不出來，只會顯示一個毫無資訊量的「超時」。
+
+最貴的成本從來不是工具本身的價格，而是你為了「省這點錢」花掉的時間。
